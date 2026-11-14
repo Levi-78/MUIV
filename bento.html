@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bento Grid — Levi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="interests.html">Мои интересы</a>
+        <a href="bento.html">Bento-сетка</a>
+        <a href="auth.html">Вход / Регистрация</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="bento-section">
+        <h2>Bento-композиции</h2>
+        <p>Пять вариантов раскладки на CSS Grid.</p>
+
+        <div class="bento-wrapper">
+          <h3>Вариант 5: Главная плитка и боковые карточки</h3>
+          <div class="grid-5">
+            <div class="item big">Главная плитка</div>
+            <div class="item">Карточка 1</div>
+            <div class="item">Карточка 2</div>
+            <div class="item">Мини 1</div>
+            <div class="item wide">Нижний ряд</div>
+          </div>
+        </div>
+
+        <div class="bento-wrapper">
+          <h3>Вариант 4: Боковая колонка</h3>
+          <div class="grid-4">
+            <div class="item big">Большая плитка</div>
+            <div class="item">Мини 1</div>
+            <div class="item">Мини 2</div>
+            <div class="item">Мини 3</div>
+            <div class="item">Мини 4</div>
+            <div class="item">Мини 5</div>
+          </div>
+        </div>
+
+        <div class="bento-wrapper">
+          <h3>Вариант 3: Чередование акцента</h3>
+          <div class="grid-3">
+            <div class="item block-1">Широкий</div>
+            <div class="item block-2">Узкий</div>
+            <div class="item block-3">Узкий</div>
+            <div class="item block-4">Широкий</div>
+            <div class="item block-5">Широкий</div>
+            <div class="item block-6">Узкий</div>
+          </div>
+        </div>
+
+        <div class="bento-wrapper">
+          <h3>Вариант 2: Высокая плитка слева</h3>
+          <div class="grid-2">
+            <div class="item tall">Высокая</div>
+            <div class="item wide">Широкий</div>
+            <div class="item">Ячейка 1</div>
+            <div class="item">Ячейка 2</div>
+            <div class="item bottom">Широкая полоса</div>
+          </div>
+        </div>
+
+        <div class="bento-wrapper">
+          <h3>Вариант 1: Акцентные строки</h3>
+          <div class="grid-1">
+            <div class="item">Узкий</div>
+            <div class="item">Широкий</div>
+            <div class="item">Средний</div>
+            <div class="item">Средний</div>
+            <div class="item bottom">Широкая плитка</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Levi</p>
+    </footer>
+  </body>
+</html>
