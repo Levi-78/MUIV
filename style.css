@@ -480,26 +480,46 @@ figcaption {
 
 .favorite-sites li {
   margin-left: 0;
-  background: #d9e9eb;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid #2a8d9c;
-  transition:
-    transform 150ms ease,
-    background-color 200ms ease,
-    box-shadow 200ms ease;
 }
 
 .favorite-sites li a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #2a8d9c;
+  background: #d9e9eb;
   color: #1f6b77;
   text-decoration: none;
-  transition: color 200ms ease;
+  text-align: center;
+  font-weight: bold;
+  transition:
+    transform 150ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
 }
 
+/* Состояние при наведении (hover) */
+.favorite-sites li a:hover {
+  background-color: #c9e0e3;
+  color: #0d4b53;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+  border-color: #1f6b77;
+}
+
+/* Состояние при нажатии (active) */
+.favorite-sites li a:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: none;
+  background-color: #b3d1d6;
+}
+
+/* Фокус для клавиатуры */
 .favorite-sites li a:focus-visible {
   outline: 3px solid #d3b671;
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 .video-section {
@@ -549,7 +569,6 @@ figcaption {
     transform: scale(1.04);
   }
 
-  /* Измененный эффект для галереи: выделяется и увеличивается только фото */
   .gallery img:hover {
     transform: scale(1.04);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
@@ -559,15 +578,6 @@ figcaption {
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
     border-color: #1f6b77;
-  }
-
-  .favorite-sites li:hover {
-    transform: translateY(-3px);
-    background-color: #c9e0e3;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-  }
-  .favorite-sites li:hover a {
-    color: #0d4b53;
   }
 
   .hero-photo:hover img {
@@ -624,7 +634,8 @@ figcaption {
   .card:hover,
   .gallery img:hover,
   .track:hover,
-  .favorite-sites li:hover,
+  .favorite-sites li a:hover,
+  .favorite-sites li a:active,
   .hero-photo:hover img,
   .playlist-cover:hover,
   .about aside:hover,
@@ -799,7 +810,6 @@ figcaption {
 
   .favorite-sites li {
     width: 100%;
-    text-align: center;
   }
 
   h2 {
