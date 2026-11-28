@@ -40,7 +40,45 @@ nav a {
   color: #fff;
   font-weight: bold;
   text-decoration: none;
-  padding: 4px 0;
+  padding: 4px 2px;
+  position: relative;
+  border-radius: 4px;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    transform 150ms ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: #d9e9eb;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease;
+}
+
+nav a:hover {
+  color: #d9e9eb;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+nav a:focus-visible {
+  outline: 3px solid #d3b671;
+  outline-offset: 3px;
+}
+
+nav a:active {
+  transform: scale(0.97);
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 main {
@@ -55,6 +93,7 @@ section {
   margin-bottom: 20px;
   border-radius: 10px;
   border: 1px solid #2a8d9c;
+  transition: box-shadow 200ms ease;
 }
 
 .icon {
@@ -62,6 +101,17 @@ section {
   height: 20px;
   vertical-align: middle;
   margin-right: 5px;
+  transition: transform 200ms ease;
+}
+
+.lists li {
+  transition:
+    transform 150ms ease,
+    color 150ms ease;
+}
+
+.lists li:hover .icon {
+  transform: rotate(10deg) scale(1.08);
 }
 
 .forms {
@@ -103,6 +153,14 @@ th {
   color: #fff;
 }
 
+tbody tr {
+  transition: background-color 150ms ease;
+}
+
+tbody tr:hover {
+  background-color: #eef6f7;
+}
+
 tfoot td {
   text-align: center;
   background: #f0f0f0;
@@ -114,6 +172,10 @@ tfoot td {
   padding: 10px;
   border: 1px solid #2a8d9c;
   border-radius: 8px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
 audio {
@@ -129,6 +191,9 @@ audio {
   border: 2px solid #2a8d9c;
   border-radius: 10px;
   background: #fafafa;
+  transition:
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 
 form {
@@ -152,6 +217,32 @@ textarea {
   border-radius: 5px;
   width: 100%;
   font: inherit;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #1f6b77;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1f6b77;
+  box-shadow: 0 0 0 3px rgba(42, 141, 156, 0.25);
+  background-color: #fff;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d3b671;
+  outline-offset: 2px;
 }
 
 textarea {
@@ -167,6 +258,27 @@ button {
   border-radius: 5px;
   cursor: pointer;
   font: inherit;
+  transition:
+    background-color 200ms ease,
+    transform 150ms ease,
+    box-shadow 200ms ease;
+}
+
+button:hover {
+  background-color: #1f6b77;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 3px solid #d3b671;
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: scale(0.98);
+  background-color: #185560;
+  box-shadow: none;
 }
 
 footer {
@@ -187,6 +299,9 @@ footer {
 .hero-photo img {
   max-width: 100px;
   border-radius: 20px;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 
 .hero-text {
@@ -202,6 +317,9 @@ footer {
 .playlist-cover {
   width: 120px;
   border-radius: 20px;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 
 .cards {
@@ -216,6 +334,12 @@ footer {
   padding: 15px;
   border: 1px solid #2a8d9c;
   border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
 .card img {
@@ -224,6 +348,13 @@ footer {
   border-radius: 20px;
   margin-bottom: 5px;
   object-fit: cover;
+  display: block;
+  transition: transform 300ms ease;
+}
+
+.card h3,
+.card p {
+  transition: color 150ms ease;
 }
 
 .gallery {
@@ -235,6 +366,9 @@ footer {
 .gallery figure {
   flex: 1 1 200px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
 }
 
 .gallery img {
@@ -242,6 +376,17 @@ footer {
   height: 300px;
   object-fit: cover;
   border-radius: 20px;
+  display: block;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.gallery figcaption {
+  margin-top: 8px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .detail {
@@ -268,6 +413,7 @@ footer {
   max-width: 200px;
   height: auto;
   border-radius: 20px;
+  transition: transform 250ms ease;
 }
 
 h1 {
@@ -305,6 +451,9 @@ figcaption {
   background: #d9e9eb;
   padding: 15px;
   border-radius: 10px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .lists {
@@ -335,6 +484,22 @@ figcaption {
   padding: 8px 16px;
   border-radius: 20px;
   border: 1px solid #2a8d9c;
+  transition:
+    transform 150ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.favorite-sites li a {
+  color: #1f6b77;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.favorite-sites li a:focus-visible {
+  outline: 3px solid #d3b671;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .video-section {
@@ -360,6 +525,7 @@ figcaption {
   border: 2px solid #2a8d9c;
   background: #000;
   margin: 0 auto;
+  transition: box-shadow 200ms ease;
 }
 
 .video-section video p {
@@ -373,6 +539,119 @@ figcaption {
   font-weight: bold;
 }
 
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-color: #1f6b77;
+  }
+  .card:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Измененный эффект для галереи: выделяется и увеличивается только фото */
+  .gallery img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .track:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    border-color: #1f6b77;
+  }
+
+  .favorite-sites li:hover {
+    transform: translateY(-3px);
+    background-color: #c9e0e3;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  }
+  .favorite-sites li:hover a {
+    color: #0d4b53;
+  }
+
+  .hero-photo:hover img {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .playlist-cover:hover {
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .about aside:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .detail-photo:hover img {
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .video-section video:hover {
+    box-shadow: 0 0 0 3px rgba(42, 141, 156, 0.25);
+  }
+
+  .item {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background-color 200ms ease;
+  }
+  .item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    background-color: #1f6b77;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  nav a:hover,
+  nav a:active,
+  button:hover,
+  button:active,
+  .card:hover,
+  .gallery img:hover,
+  .track:hover,
+  .favorite-sites li:hover,
+  .hero-photo:hover img,
+  .playlist-cover:hover,
+  .about aside:hover,
+  .detail-photo:hover img,
+  .item:hover,
+  .card:hover img {
+    transform: none;
+    box-shadow: none;
+  }
+
+  nav a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  .favorite-sites li a:focus-visible {
+    outline: 3px solid #d3b671;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 1280px) {
+  main {
+    max-width: 900px;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     padding: 0 14px;
@@ -383,9 +662,13 @@ figcaption {
     margin-bottom: 10px;
   }
 
+  p {
+    margin-left: 5px;
+  }
+
   section {
     padding: 10px;
-    margin: 10px;
+    margin-bottom: 10px;
   }
 
   .card {
@@ -488,8 +771,8 @@ figcaption {
   }
 
   .gallery img {
-    height: auto;
-    aspect-ratio: 4 / 3;
+    height: 250px;
+    aspect-ratio: auto;
   }
 
   .forms {
@@ -501,7 +784,6 @@ figcaption {
   .form-block {
     flex: 1 1 100%;
     width: 100%;
-    padding: 12px;
   }
 
   form {
@@ -527,17 +809,22 @@ figcaption {
 
 /*Bento*/
 
+.bento-section h2 {
+  margin-left: 5px;
+  margin-bottom: 0;
+}
 .bento-section {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 10px;
 }
 
 .bento-wrapper {
   background: #fff;
-  padding: 20px;
+  padding: 10px;
   border-radius: 12px;
   border: 1px solid #2a8d9c;
+  transition: box-shadow 200ms ease;
 }
 
 .bento-wrapper h3 {
@@ -590,7 +877,7 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 100px);
-  gap: 15px;
+  gap: 10px;
 }
 .grid-4 .big {
   grid-column: 2 / 4;
@@ -621,7 +908,7 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 100px);
-  gap: 15px;
+  gap: 10px;
   grid-template-areas:
     "b1 b1 b2"
     "b3 b4 b4"
@@ -650,7 +937,7 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 100px);
-  gap: 15px;
+  gap: 10px;
 }
 .grid-2 .tall {
   grid-column: 1 / 2;
@@ -677,7 +964,7 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 100px);
-  gap: 15px;
+  gap: 10px;
 }
 .grid-1 .item:nth-child(1) {
   grid-column: 1 / 2;
@@ -710,7 +997,7 @@ figcaption {
     grid-template-columns: repeat(2, 1fr) !important;
     grid-template-rows: auto !important;
     grid-template-areas: none !important;
-    gap: 15px !important;
+    gap: 10px !important;
   }
 
   .grid-1 .item,
