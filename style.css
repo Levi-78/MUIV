@@ -500,7 +500,6 @@ figcaption {
     border-color 200ms ease;
 }
 
-/* Состояние при наведении (hover) */
 .favorite-sites li a:hover {
   background-color: #c9e0e3;
   color: #0d4b53;
@@ -509,14 +508,12 @@ figcaption {
   border-color: #1f6b77;
 }
 
-/* Состояние при нажатии (active) */
 .favorite-sites li a:active {
   transform: scale(0.97) translateY(0);
   box-shadow: none;
   background-color: #b3d1d6;
 }
 
-/* Фокус для клавиатуры */
 .favorite-sites li a:focus-visible {
   outline: 3px solid #d3b671;
   outline-offset: 3px;
@@ -1095,4 +1092,70 @@ figcaption {
   .grid-5 .item {
     grid-column: 1 / -1 !important;
   }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accent {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes appear-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes appear-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.intro {
+  animation: appear 500ms ease-out both;
+}
+
+.intro-login {
+  animation: appear-left 500ms ease-out both;
+}
+
+.intro-reg {
+  animation: appear-right 500ms ease-out both;
+}
+
+.badge {
+  animation: accent 800ms ease 2;
+}
+
+.badge:hover,
+.badge:focus-within {
+  animation-play-state: paused;
 }
